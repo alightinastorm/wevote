@@ -1,0 +1,26 @@
+import { pgTable, text, timestamp, uuid, integer, date } from "drizzle-orm/pg-core";
+
+import { nations } from "./nations";
+import { parties } from "./parties";
+
+export const politicians = pgTable("politicians", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  name: text("name").notNull(),
+  title: text("title"), // e.g., "Senator", "Representative", "Minister"
+  bio: text("bio"),
+  imageUrl: text("image_url"),
+  birthDate: date("birth_date"),
+  nationId: uuid("nation_id")
+    .notNull()
+    .references(() => nations.id, { onDelete: "cascade" }),
+  partyId: uuid("party_id").references(() => parties.id, {
+    onDelete: "set null",
+  }),
+  upvotes: integer("upvotes").notNull().default(0),
+  downvotes: integer("downvotes").notNull().default(0),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+export type Politician = typeof politicians.$inferSelect;
+export type NewPolitician = typeof politicians.$inferInsert;
