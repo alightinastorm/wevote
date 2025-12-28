@@ -18,6 +18,11 @@ export const NationsService = {
     return result[0];
   },
 
+  async getBySlug(slug: string): Promise<Nation | undefined> {
+    const result = await db.select().from(nations).where(eq(nations.slug, slug)).limit(1);
+    return result[0];
+  },
+
   async create(data: NewNation): Promise<Nation> {
     const result = await db.insert(nations).values(data).returning();
     return result[0];

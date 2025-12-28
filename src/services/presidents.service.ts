@@ -36,11 +36,17 @@ export const PresidentsService = {
     return result[0];
   },
 
+  async getBySlug(slug: string): Promise<President | undefined> {
+    const result = await db.select().from(presidents).where(eq(presidents.slug, slug)).limit(1);
+    return result[0];
+  },
+
   async getByIdWithRelations(id: string): Promise<PresidentWithRelations | undefined> {
     const result = await db
       .select({
         id: presidents.id,
         name: presidents.name,
+        slug: presidents.slug,
         title: presidents.title,
         bio: presidents.bio,
         imageUrl: presidents.imageUrl,
@@ -76,6 +82,7 @@ export const PresidentsService = {
       .select({
         id: presidents.id,
         name: presidents.name,
+        slug: presidents.slug,
         title: presidents.title,
         bio: presidents.bio,
         imageUrl: presidents.imageUrl,

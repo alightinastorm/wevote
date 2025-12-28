@@ -5,6 +5,7 @@ import { nations } from "./nations";
 export const parties = pgTable("parties", {
   id: uuid("id").primaryKey().defaultRandom(),
   name: text("name").notNull(),
+  slug: text("slug").notNull().unique(), // URL-friendly slug (e.g., "republican-party")
   abbreviation: text("abbreviation"), // e.g., "GOP", "DNC"
   description: text("description"),
   logoUrl: text("logo_url"),

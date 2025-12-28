@@ -20,11 +20,17 @@ export const PartiesService = {
     return result[0];
   },
 
+  async getBySlug(slug: string): Promise<Party | undefined> {
+    const result = await db.select().from(parties).where(eq(parties.slug, slug)).limit(1);
+    return result[0];
+  },
+
   async getByIdWithNation(id: string): Promise<PartyWithNation | undefined> {
     const result = await db
       .select({
         id: parties.id,
         name: parties.name,
+        slug: parties.slug,
         abbreviation: parties.abbreviation,
         description: parties.description,
         logoUrl: parties.logoUrl,
@@ -51,6 +57,7 @@ export const PartiesService = {
       .select({
         id: parties.id,
         name: parties.name,
+        slug: parties.slug,
         abbreviation: parties.abbreviation,
         description: parties.description,
         logoUrl: parties.logoUrl,

@@ -56,11 +56,17 @@ export const PoliciesService = {
     return result[0];
   },
 
+  async getBySlug(slug: string): Promise<Policy | undefined> {
+    const result = await db.select().from(policies).where(eq(policies.slug, slug)).limit(1);
+    return result[0];
+  },
+
   async getByIdWithRelations(id: string): Promise<PolicyWithRelations | undefined> {
     const result = await db
       .select({
         id: policies.id,
         title: policies.title,
+        slug: policies.slug,
         description: policies.description,
         summary: policies.summary,
         categoryId: policies.categoryId,
@@ -91,6 +97,7 @@ export const PoliciesService = {
       .select({
         id: policies.id,
         title: policies.title,
+        slug: policies.slug,
         description: policies.description,
         summary: policies.summary,
         categoryId: policies.categoryId,

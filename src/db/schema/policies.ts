@@ -5,6 +5,7 @@ import { nations } from "./nations";
 export const policyCategories = pgTable("policy_categories", {
   id: uuid("id").primaryKey().defaultRandom(),
   name: text("name").notNull().unique(), // e.g., "Healthcare", "Economy", "Immigration"
+  slug: text("slug").notNull().unique(), // URL-friendly slug
   description: text("description"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
@@ -12,6 +13,7 @@ export const policyCategories = pgTable("policy_categories", {
 export const policies = pgTable("policies", {
   id: uuid("id").primaryKey().defaultRandom(),
   title: text("title").notNull(),
+  slug: text("slug").notNull().unique(), // URL-friendly slug
   description: text("description").notNull(),
   summary: text("summary"), // Short summary for previews
   categoryId: uuid("category_id").references(() => policyCategories.id, {

@@ -6,6 +6,7 @@ import { parties } from "./parties";
 export const politicians = pgTable("politicians", {
   id: uuid("id").primaryKey().defaultRandom(),
   name: text("name").notNull(),
+  slug: text("slug").notNull().unique(), // URL-friendly slug (e.g., "donald-trump")
   title: text("title"), // e.g., "Senator", "Representative", "Minister"
   bio: text("bio"),
   imageUrl: text("image_url"),
